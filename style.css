@@ -1,1 +1,164 @@
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F4EBD9;
+  color: #514638;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #DED2BD;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: bold;
+  color: #344D50;
+}
+
+.logo span {
+  color: #C98769;
+}
+
+.tagline {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #668C89;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.welcome {
+  background: #E5E5D5;
+  border-radius: 18px;
+  padding: 40px 30px;
+  margin-bottom: 30px;
+  border: 1px solid #D4D4C3;
+}
+
+.eyebrow {
+  color: #668C89;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.welcome h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: #344D50;
+  margin: 15px 0 10px;
+}
+
+.welcome > p:last-child {
+  color: #756B59;
+  line-height: 1.6;
+}
+
+.explore,
+.latest,
+.world-section {
+  margin-bottom: 35px;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  color: #344D50;
+  font-size: 23px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.explore-grid button {
+  background: #FFFCF5;
+  border: 1px solid #D8CBB7;
+  border-radius: 15px;
+  padding: 22px;
+  text-align: left;
+  color: #514638;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.explore-grid button:hover {
+  background: #F0E3CF;
+}
+
+.explore-grid button span {
+  font-size: 28px;
+}
+
+.explore-grid button strong {
+  font-size: 17px;
+}
+
+.explore-grid button small {
+  color: #817565;
+  font-size: 13px;
+}
+
+.section-note {
+  color: #817565;
+  font-size: 14px;
+}
+
+#news-feed {
+  background: #FFFCF5;
+  border: 1px solid #D8CBB7;
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.world-section {
+  background: #E9DCC7;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #817565;
+  font-size: 13px;
+  border-top: 1px solid #DED2BD;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 20px;
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .welcome h1 {
+    font-size: 30px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
