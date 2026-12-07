@@ -121,11 +121,11 @@ function showTopics() {
 
   const list = document.getElementById("topic-list");
 
-  topics.forEach(topic => {
-    list.appendChild(
-      createButton(topic, () => showTopicNews(topic))
-    );
-  });
+topics.forEach(topic => {
+  list.appendChild(
+    createButton(topic, () => showTopicNews(topic))
+  );
+});
 }
 
 function showTopicNews(topic) {
