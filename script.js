@@ -8,42 +8,94 @@ const continents = {
   "Oceania": ["Australia", "New Zealand", "Fiji"]
 };
 
-const buttons = document.querySelectorAll(".continent-grid button");
+const regions = {
+  "Malaysia": [
+    "Johor", "Kedah", "Kelantan", "Melaka",
+    "Negeri Sembilan", "Pahang", "Penang",
+    "Perak", "Perlis", "Sabah", "Sarawak",
+    "Selangor", "Terengganu",
+    "Kuala Lumpur", "Putrajaya", "Labuan"
+  ],
 
-buttons.forEach(button => {
-  button.addEventListener("click", () => {
-    const continent = button.textContent.replace(/🌏|🌍|🌎/g, "").trim();
+  "South Korea": [
+    "Seoul", "Busan", "Incheon", "Daegu",
+    "Daejeon", "Gwangju", "Ulsan",
+    "Sejong", "Gyeonggi", "Gangwon",
+    "Chungcheongbuk", "Chungcheongnam",
+    "Jeollabuk", "Jeollanam",
+    "Gyeongsangbuk", "Gyeongsangnam",
+    "Jeju"
+  ]
+};
 
-    showCountries(continent);
-  });
-});
+const section = document.querySelector(".world-section");
 
-function showCountries(continent) {
-  const section = document.querySelector(".world-section");
-
-  let oldList = document.getElementById("country-list");
-
-  if (oldList) oldList.remove();
-
-  const container = document.createElement("div");
-  container.id = "country-list";
-
-  const heading = document.createElement("h2");
-  heading.textContent = continent + " — Choose a country";
-
-  container.appendChild(heading);
-
-  continents[continent].forEach(country => {
-    const button = document.createElement("button");
-    button.textContent = country;
-
-    button.addEventListener("click", () => {
-      alert("Selected: " + country);
-    });
-
-    container.appendChild(button);
-  });
-
-  section.appendChild(container);
+function createButton(label, action) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.className = "choice-button";
+  button.addEventListener("click", action);
+  return button;
 }
 
+function showContinents() {
+  section.innerHTML = `
+    <h2>Explore by continent</h2>
+    <div id="continent-list" class="continent-grid"></div>
+  `;
+
+  const list = document.getElementById("continent-list");
+
+  Object.keys(continents).forEach(continent => {
+    list.appendChild(
+      createButton(continent, () => showCountries(continent))
+    );
+  });
+}
+
+function showCountries(continent) {
+  section.innerHTML = `
+    <button id="back-button">← Back</button>
+    <h2>${continent} — Choose a country</h2>
+    <div id="country-list"></div>
+  `;
+
+  document.getElementById("back-button").onclick = showContinents;
+
+  const list = document.getElementById("country-list");
+
+  continents[continent].forEach(country => {
+    list.appendChild(
+      createButton(country, () => showRegions(country, continent))
+    );
+  });
+}
+
+function showRegions(country, continent) {
+  section.innerHTML = `
+    <button id="back-button">← Back</button>
+    <h2>${country} — States / Provinces</h2>
+    <div id="region-list"></div>
+  `;
+
+  document.getElementById("back-button").onclick =
+    () => showCountries(continent);
+
+  const list = document.getElementById("region-list");
+  const countryRegions = regions[country];
+
+  if (!countryRegions) {
+    list.textContent = "Regional browsing coming soon.";
+    return;
+  }
+
+  countryRegions.forEach(region => {
+    list.appendChild(
+      createButton(region, () => {
+        alert("Selected: " + region);
+      })
+    );
+  });
+}
+
+showContinents();
