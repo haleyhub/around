@@ -99,3 +99,42 @@ function showRegions(country, continent) {
 }
 
 showContinents();
+
+const topics = [
+  "Technology",
+  "Business",
+  "Politics",
+  "Science",
+  "Environment",
+  "Health",
+  "Education",
+  "Culture",
+  "World"
+];
+
+function showTopics() {
+  section.innerHTML = `
+    <h2>🗞️ Explore by topic</h2>
+    <p>What's happening in the areas that interest you?</p>
+    <div id="topic-list"></div>
+  `;
+
+  const list = document.getElementById("topic-list");
+
+  topics.forEach(topic => {
+    list.appendChild(
+      createButton(topic, () => showTopicNews(topic))
+    );
+  });
+}
+
+function showTopicNews(topic) {
+  section.innerHTML = `
+    <h2>📰 ${topic} News</h2>
+    <p>Headlines about ${topic} from around the world will appear here.</p>
+  `;
+
+  section.appendChild(
+    createButton("← Back to topics", showTopics)
+  );
+}
