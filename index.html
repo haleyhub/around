@@ -4,50 +4,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f7f2">
-  <title>Around — What's happening out there?</title>
+  <title>Around — News from Everywhere</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
     <div class="logo">around<span>.</span></div>
-    <div class="tagline">What's happening out there?</div>
+    <div class="tagline">THE WORLD AT A GLANCE</div>
   </header>
 
   <main>
 
     <section class="welcome">
-      <h1>Explore the world.</h1>
-      <p>A little window into what's happening everywhere.</p>
+      <p class="eyebrow">🌍 YOUR WINDOW TO THE WORLD</p>
+      <h1>The world is happening.</h1>
+      <p>News, stories and happenings from every corner of the world.</p>
     </section>
 
-    <section class="world-section">
-      <h2>Explore by continent</h2>
-      <div id="continents" class="continent-grid">
-        <button>🌏 Asia</button>
-        <button>🌍 Europe</button>
-        <button>🌍 Africa</button>
-        <button>🌎 North America</button>
-        <button>🌎 South America</button>
-        <button>🌏 Oceania</button>
+    <section class="explore">
+      <h2>Where to next?</h2>
+      <div class="explore-grid">
+        <button onclick="showContinents()">
+          <span>🧭</span>
+          <strong>Explore by place</strong>
+          <small>Discover news by location</small>
+        </button>
+
+        <button onclick="showTopics()">
+          <span>🗞️</span>
+          <strong>Explore by topic</strong>
+          <small>Find stories that interest you</small>
+        </button>
       </div>
     </section>
 
     <section class="latest">
-      <h2>Happening around the world</h2>
-      <p class="placeholder">
-        Your world feed will appear here.
-      </p>
+      <h2>✈️ Latest headlines</h2>
+      <p class="section-note">A little of what's happening around the world.</p>
+      <div id="news-feed">
+        <p>News stories will appear here.</p>
+      </div>
+    </section>
+
+    <section class="world-section">
+      <h2>🌐 Explore the world</h2>
     </section>
 
   </main>
 
   <footer>
-    around. · Discover beyond your doorstep.
+    <p>around. · News from everywhere.</p>
   </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
-
